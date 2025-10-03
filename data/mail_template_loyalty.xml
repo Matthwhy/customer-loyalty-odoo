@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        
+        <record id="email_template_loyalty_gold" model="mail.template">
+            <field name="name">Loyalty: Email Cliente Gold</field>
+            <field name="model_id" ref="base.model_res_partner"/>
+            <field name="subject">🎉 Obrigado pela sua fidelidade! Cupom especial para você</field>
+            <field name="email_from">${(object.company_id.email or user.email)|safe}</field>
+            <field name="email_to">${object.email|safe}</field>
+            <field name="partner_to">${object.id}</field>
+            <field name="auto_delete">True</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px; font-size: 13px;">
+                    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                        Olá <strong>${object.name}</strong>,
+                    </p>
+                    <br/>
+                    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                        Queremos agradecer pela sua fidelidade! Como cliente <strong>Gold</strong> do nosso programa de fidelidade,
+                        você acumulou <strong>${object.loyalty_points}</strong> pontos e tem acesso a benefícios exclusivos.
+                    </p>
+                    <br/>
+                    <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+                        <h3 style="color: #FFD700; margin-top: 0;">🏆 Seus Benefícios Gold:</h3>
+                        <ul style="margin: 0; padding-left: 20px;">
+                            <li><strong>10% de desconto</strong> em todas as suas compras</li>
+                            <li><strong>Frete grátis</strong> para pedidos acima de R$ 50,00</li>
+                            <li><strong>Atendimento prioritário</strong> via WhatsApp</li>
+                            <li><strong>Produtos exclusivos</strong> antes do lançamento</li>
+                        </ul>
+                    </div>
+                    <br/>
+                    <div style="background-color: #e8f5e8; padding: 20px; border-radius: 8px; margin: 20px 0; text-align: center;">
+                        <h3 style="color: #28a745; margin-top: 0;">🎁 Cupom Especial para Você!</h3>
+                        <p style="margin: 10px 0; font-size: 16px;">
+                            Use o cupom <strong style="background-color: #fff; padding: 5px 10px; border-radius: 4px; color: #28a745;">GOLD15</strong>
+                        </p>
+                        <p style="margin: 10px 0; font-size: 14px; color: #666;">
+                            Válido por 30 dias | Desconto de 15% em qualquer compra
+                        </p>
+                    </div>
+                    <br/>
+                    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                        Continue acumulando pontos e aproveitando todos os benefícios do nosso programa de fidelidade!
+                    </p>
+                    <br/>
+                    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                        Atenciosamente,<br/>
+                        Equipe de Fidelidade
+                    </p>
+                    <br/>
+                    <hr style="border: none; border-top: 1px solid #eee; margin: 20px 0;"/>
+                    <p style="margin: 0px; padding: 0px; font-size: 11px; color: #999;">
+                        Este é um email automático do sistema de fidelidade.
+                        Para mais informações, acesse seu portal do cliente.
+                    </p>
+                </div>
+            </field>
+        </record>
+
+        
+        <record id="email_template_loyalty_level_upgrade" model="mail.template">
+            <field name="name">Loyalty: Upgrade de Nível</field>
+            <field name="model_id" ref="base.model_res_partner"/>
+            <field name="subject">🎉 Parabéns! Você subiu de nível no programa de fidelidade</field>
+            <field name="email_from">${(object.company_id.email or user.email)|safe}</field>
+            <field name="email_to">${object.email|safe}</field>
+            <field name="partner_to">${object.id}</field>
+            <field name="auto_delete">True</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px; font-size: 13px;">
+                    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                        Olá <strong>${object.name}</strong>,
+                    </p>
+                    <br/>
+                    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                        Parabéns! Você acaba de subir para o nível <strong>${object.loyalty_level.title()}</strong>
+                        no nosso programa de fidelidade!
+                    </p>
+                    <br/>
+                    <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0; text-align: center;">
+                        <h2 style="color: #007bff; margin-top: 0;">
+                            <t t-if="object.loyalty_level == 'silver'">🥈</t>
+                            <t t-elif="object.loyalty_level == 'gold'">🥇</t>
+                            <t t-else="">🥉</t>
+                            Cliente ${object.loyalty_level.title()}
+                        </h2>
+                        <p style="font-size: 18px; margin: 10px 0;">
+                            <strong>${object.loyalty_points}</strong> pontos acumulados
+                        </p>
+                    </div>
+                    <br/>
+                    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                        Continue fazendo compras conosco para acumular ainda mais pontos e desbloquear novos benefícios!
+                    </p>
+                    <br/>
+                    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                        Atenciosamente,<br/>
+                        Equipe de Fidelidade
+                    </p>
+                </div>
+            </field>
+        </record>
+
+    </data>
+</odoo>

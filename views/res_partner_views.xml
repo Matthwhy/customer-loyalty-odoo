@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_partner_form_loyalty" model="ir.ui.view">
+            <field name="name">res.partner.form.loyalty</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook" position="inside">
+                    <page string="Fidelidade" name="loyalty" attrs="{'invisible': [('is_company', '=', True)]}">
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <div class="loyalty-card-widget">
+                                    <div class="loyalty-header">
+                                        <h5>
+                                            <i class="fa fa-star me-2"/>Sistema de Fidelidade JavaScript
+                                        </h5>
+                                        <span class="loyalty-level-badge">
+                                            <field name="loyalty_level" widget="badge"/>
+                                        </span>
+                                    </div>
+                                    <div class="loyalty-content">
+                                        <div class="loyalty-left">
+                                            <span class="loyalty-icon">🌟</span>
+                                            <div class="loyalty-points-value">
+                                                <field name="loyalty_points"/>
+                                            </div>
+                                            <div class="loyalty-points-text">pontos acumulados</div>
+                                            <div class="loyalty-last-update">Última atualização</div>
+                                        </div>
+                                        <div class="loyalty-right">
+                                            <div class="loyalty-level-item">
+                                                <span class="level-icon">🥉</span>
+                                                <span class="level-name">Bronze</span>
+                                            </div>
+                                            <div class="loyalty-level-item">
+                                                <span class="level-icon">🥈</span>
+                                                <span class="level-name">Silver</span>
+                                            </div>
+                                            <div class="loyalty-level-item">
+                                                <span class="level-icon">🥇</span>
+                                                <span class="level-name">Gold</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="loyalty-indicator">
+                                        ⚡ TEMPO REAL
+                                        <span class="refresh-time"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" attrs="{'invisible': [('loyalty_wallet_id', '=', False)]}">
+                            <div class="col-12">
+                                <field name="loyalty_wallet_id" readonly="1" limit="1">
+                                    <form string="Carteira de Pontos">
+                                        <group>
+                                            <group>
+                                                <field name="points"/>
+                                                <field name="level"/>
+                                            </group>
+                                        </group>
+                                        <notebook>
+                                            <page string="Histórico">
+                                                <field name="history_ids" readonly="1">
+                                                    <tree string="Histórido de Pontos">
+                                                        <field name="date"/>
+                                                        <field name="points" widget="integer"/>
+                                                        <field name="sale_order_id"/>
+                                                        <field name="description"/>
+                                                    </tree>
+                                                </field>
+                                            </page>
+                                        </notebook>
+                                    </form>
+                                </field>
+                            </div>
+                        </div>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_partner_tree_loyalty" model="ir.ui.view">
+            <field name="name">res.partner.tree.loyalty</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='email']" position="after">
+                    <field name="loyalty_level" widget="badge" optional="hide"/>
+                    <field name="loyalty_points" optional="hide"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_partner_search_loyalty" model="ir.ui.view">
+            <field name="name">res.partner.search.loyalty</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_res_partner_filter"/>
+            <field name="arch" type="xml">
+                <xpath expr="//filter[@name='supplier']" position="after">
+                    <separator/>
+                    <filter string="Bronze" name="loyalty_bronze" domain="[('loyalty_level', '=', 'bronze')]"/>
+                    <filter string="Silver" name="loyalty_silver" domain="[('loyalty_level', '=', 'silver')]"/>
+                    <filter string="Gold" name="loyalty_gold" domain="[('loyalty_level', '=', 'gold')]"/>
+                    <separator/>
+                </xpath>
+                <xpath expr="//group[@name='group_by']" position="inside">
+                    <filter string="Nível de Fidelidade" name="group_loyalty_level" context="{'group_by': 'loyalty_level'}"/>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

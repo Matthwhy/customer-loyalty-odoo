@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+
+        <record id="ir_cron_loyalty_gold_email" model="ir.cron">
+            <field name="name">Loyalty: Enviar Email para Clientes Gold</field>
+            <field name="model_id" ref="model_res_partner"/>
+            <field name="state">code</field>
+            <field name="code">model.send_gold_loyalty_email()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">weeks</field>
+            <field name="numbercall">-1</field>
+            <field name="active">True</field>
+            <field name="doall">False</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="nextcall">2025-10-12 23:00:00</field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_customer_loyalty_wallet_manager,customer.loyalty.wallet.manager,model_customer_loyalty_wallet,group_loyalty_manager,1,1,1,1
+access_customer_loyalty_wallet_user,customer.loyalty.wallet.user,model_customer_loyalty_wallet,group_loyalty_user,1,0,0,0
+access_customer_loyalty_wallet_card,customer.loyalty.wallet.card,model_customer_loyalty_wallet,group_loyalty_card,1,1,0,0
+access_customer_loyalty_history_manager,customer.loyalty.history.manager,model_customer_loyalty_history,group_loyalty_manager,1,1,1,1
+access_customer_loyalty_history_user,customer.loyalty.history.user,model_customer_loyalty_history,group_loyalty_user,1,0,0,0
+access_customer_loyalty_wizard_manager,customer.loyalty.wizard.manager,model_customer_loyalty_wizard,group_loyalty_manager,1,1,1,1
+access_customer_loyalty_wizard_card,customer.loyalty.wizard.card,model_customer_loyalty_wizard,group_loyalty_card,1,1,1,0
+access_customer_loyalty_wizard_user,customer.loyalty.wizard.user,model_customer_loyalty_wizard,group_loyalty_user,1,1,1,0

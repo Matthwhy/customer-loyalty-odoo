@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_loyalty_report" model="ir.actions.report">
+            <field name="name">Relatório de Pontos de Fidelidade</field>
+            <field name="model">customer.loyalty.wallet</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">customer_loyalty.loyalty_report_template</field>
+            <field name="report_file">customer_loyalty.loyalty_report_template</field>
+            <field name="binding_model_id" ref="model_customer_loyalty_wallet"/>
+            <field name="binding_type">report</field>
+        </record>
+        <template id="loyalty_report_template">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+                            <div class="oe_structure"/>
+                            <div class="row">
+                                <div class="col-12">
+                                    <h2 class="text-center">
+                                        <i class="fa fa-star text-warning"></i>
+                                        Relatório de Pontos de Fidelidade
+                                    </h2>
+                                    <hr/>
+                                </div>
+                            </div>
+
+
+                            <div class="row mb-4">
+                                <div class="col-12">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h4 class="mb-0">
+                                                <i class="fa fa-user"></i>
+                                                Informações do Cliente
+                                            </h4>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <p><strong>Nome:</strong> <t t-esc="doc.partner_id.name"/></p>
+                                                    <p><strong>Email:</strong> <t t-esc="doc.partner_id.email or 'Não informado'"/></p>
+                                                    <p><strong>Telefone:</strong> <t t-esc="doc.partner_id.phone or 'Não informado'"/></p>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <p><strong>Data de Cadastro:</strong> <t t-esc="doc.partner_id.create_date.strftime('%d/%m/%Y')"/></p>
+                                                    <p><strong>Data do Relatório:</strong> <t t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y %H:%M')"/></p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-4">
+                                <div class="col-12">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h4 class="mb-0">
+                                                <i class="fa fa-trophy"></i>
+                                                Resumo de Pontos
+                                            </h4>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="row text-center">
+                                                <div class="col-md-4">
+                                                    <div class="loyalty-summary">
+                                                        <h3 class="text-primary">
+                                                            <t t-esc="doc.points"/>
+                                                        </h3>
+                                                        <p class="text-muted">Pontos Atuais</p>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="loyalty-summary">
+                                                        <h3 class="text-warning">
+                                                            <t t-esc="doc.level.title()"/>
+                                                        </h3>
+                                                        <p class="text-muted">Nível Atual</p>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="loyalty-summary">
+                                                        <h3 class="text-success">
+                                                            <t t-esc="len(doc.history_ids)"/>
+                                                        </h3>
+                                                        <p class="text-muted">Transações</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h4 class="mb-0">
+                                                <i class="fa fa-history"></i>
+                                                Histórico de Pontos
+                                            </h4>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="table-responsive">
+                                                <table class="table table-striped">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Data</th>
+                                                            <th>Pontos</th>
+                                                            <th>Pedido</th>
+                                                            <th>Descrição</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <t t-foreach="doc.history_ids" t-as="history">
+                                                            <tr>
+                                                                <td>
+                                                                    <t t-esc="history.date.strftime('%d/%m/%Y %H:%M')"/>
+                                                                </td>
+                                                                <td>
+                                                                    <span t-attf-class="badge badge-#{history.points > 0 and 'success' or 'danger'}">
+                                                                        <t t-if="history.points > 0">+</t>
+                                                                        <t t-esc="history.points"/>
+                                                                    </span>
+                                                                </td>
+                                                                <td>
+                                                                    <t t-if="history.sale_order_id">
+                                                                        <t t-esc="history.sale_order_id.name"/>
+                                                                    </t>
+                                                                    <t t-else="">
+                                                                        <span class="text-muted">-</span>
+                                                                    </t>
+                                                                </td>
+                                                                <td>
+                                                                    <t t-esc="history.description or '-'"/>
+                                                                </td>
+                                                            </tr>
+                                                        </t>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mt-4">
+                                <div class="col-12">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h4 class="mb-0">
+                                                <i class="fa fa-gift"></i>
+                                                Benefícios do Nível <t t-esc="doc.level.title()"/>
+                                            </h4>
+                                        </div>
+                                        <div class="card-body">
+                                            <t t-if="doc.level == 'bronze'">
+                                                <p class="text-muted">
+                                                    <i class="fa fa-info-circle"></i>
+                                                    Continue acumulando pontos para desbloquear benefícios exclusivos!
+                                                </p>
+                                            </t>
+                                            <t t-elif="doc.level == 'silver'">
+                                                <ul class="list-unstyled">
+                                                    <li><i class="fa fa-check text-success"></i> 5% de desconto em compras acima de R$ 100,00</li>
+                                                    <li><i class="fa fa-check text-success"></i> Atendimento prioritário</li>
+                                                </ul>
+                                            </t>
+                                            <t t-elif="doc.level == 'gold'">
+                                                <ul class="list-unstyled">
+                                                    <li><i class="fa fa-check text-success"></i> 10% de desconto em todas as compras</li>
+                                                    <li><i class="fa fa-check text-success"></i> Frete grátis para pedidos acima de R$ 50,00</li>
+                                                    <li><i class="fa fa-check text-success"></i> Atendimento prioritário via WhatsApp</li>
+                                                    <li><i class="fa fa-check text-success"></i> Produtos exclusivos antes do lançamento</li>
+                                                </ul>
+                                            </t>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="oe_structure"/>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+    </data>
+</odoo>

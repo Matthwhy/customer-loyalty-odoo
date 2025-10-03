@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_product_template_loyalty_form" model="ir.ui.view">
+            <field name="name">product.template.loyalty.form</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//page[@name='sales']" position="after">
+                    <page string="Pontos de Fidelidade" name="loyalty_points">
+                        <group>
+                            <group string="Configuração de Pontos">
+                                <field name="allow_points_purchase"/>
+                                <field name="loyalty_points_cost"
+                                       attrs="{'invisible': [('allow_points_purchase', '=', False)], 'required': [('allow_points_purchase', '=', True)]}"/>
+                            </group>
+                            <group string="Descontos por Pontos">
+                                <field name="points_discount_percent"
+                                       attrs="{'invisible': [('allow_points_purchase', '=', False)]}"/>
+                                <field name="min_points_for_discount"
+                                       attrs="{'invisible': [('allow_points_purchase', '=', False)]}"/>
+                            </group>
+                        </group>
+                        <div class="alert alert-info" attrs="{'invisible': [('allow_points_purchase', '=', False)]}">
+                            <strong>ℹ️ Informações:</strong>
+                            <ul>
+                                <li>Este produto pode ser trocado por pontos de fidelidade</li>
+                                <li>Aparecerá com badge especial no e-commerce</li>
+                                <li>Clientes podem comprar usando seus pontos acumulados</li>
+                            </ul>
+                        </div>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_product_template_loyalty_tree" model="ir.ui.view">
+            <field name="name">product.template.loyalty.tree</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_tree_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='list_price']" position="after">
+                    <field name="allow_points_purchase" optional="hide"/>
+                    <field name="loyalty_points_cost" optional="hide"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="navbar_loyalty_points" name="Navbar Loyalty Points" inherit_id="website.navbar">
+            <xpath expr="//nav" position="inside">
+                <div class="loyalty-navbar-display">
+                    <span class="loyalty-icon">🌟</span>
+                    <span class="loyalty-points">
+                        <span t-field="request.env.user.partner_id.loyalty_points"/>
+                    </span>
+                    <span class="loyalty-level-badge">
+                        <span t-if="request.env.user.partner_id.loyalty_level == 'gold'" class="badge bg-warning text-dark">Gold</span>
+                        <span t-elif="request.env.user.partner_id.loyalty_level == 'silver'" class="badge bg-secondary">Silver</span>
+                        <span t-else="" class="badge bg-dark">Bronze</span>
+                    </span>
+                </div>
+            </xpath>
+        </template>
+
+        <template id="navbar_loyalty_css" name="Navbar Loyalty CSS">
+            <style>
+                .loyalty-navbar-display {
+                    display: flex;
+                    align-items: center;
+                    gap: 6px;
+                    padding: 6px 10px;
+                    background: linear-gradient(135deg, #007bff, #0056b3);
+                    border-radius: 15px;
+                    color: white;
+                    font-weight: bold;
+                    margin-right: 10px;
+                    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+                    transition: all 0.3s ease;
+                    font-size: 0.9rem;
+                }
+
+                .loyalty-navbar-display:hover {
+                    transform: translateY(-1px);
+                    box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+                }
+
+                .loyalty-icon {
+                    font-size: 1rem;
+                }
+
+                .loyalty-points {
+                    font-size: 1rem;
+                    font-weight: bold;
+                }
+
+                .loyalty-level-badge .badge {
+                    font-size: 0.7rem;
+                    padding: 3px 6px;
+                }
+
+                @media (max-width: 768px) {
+                    .loyalty-navbar-display {
+                        margin-right: 5px;
+                        padding: 4px 8px;
+                        font-size: 0.8rem;
+                    }
+
+                    .loyalty-icon {
+                        font-size: 0.9rem;
+                    }
+
+                    .loyalty-points {
+                        font-size: 0.9rem;
+                    }
+
+                    .loyalty-level-badge .badge {
+                        font-size: 0.6rem;
+                        padding: 2px 4px;
+                    }
+                }
+            </style>
+        </template>
+    </data>
+</odoo>
